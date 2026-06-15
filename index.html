@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matriz Comparativa — Turismo Medico EEUU a Puebla 2026</title>
+<style>
+:root{
+  --navy:#0B1E3E;--navy2:#1A3362;--teal:#1D9E75;--teal-lt:#DFF2EB;--teal-dk:#0C5C44;
+  --amber:#B87A00;--amber-lt:#FDF4DC;--amber-dk:#6B4700;
+  --coral:#B83A1A;--coral-lt:#FAEBE6;--coral-dk:#721F07;
+  --ink:#111110;--ink2:#4A4A46;--ink3:#8A8A84;
+  --bg:#F6F5F1;--surface:#FFFFFF;--border:#DDDCD6;--border2:#BDBCB5;
+  --r:6px;font-size:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.hdr{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:2rem 2.5rem 1.75rem}
+.hdr-badge{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:.7rem}
+.hdr h1{font-size:21px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
+.hdr p{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:.35rem}
+.hdr-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.12);align-items:center}
+.hdr-meta-item{display:flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(255,255,255,.7)}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.print-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.85);padding:7px 16px;border-radius:var(--r);font-size:11.5px;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-left:auto}
+.print-btn:hover{background:rgba(255,255,255,.18)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:1.25rem 2.5rem}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem 1rem;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--kpi-color,var(--teal))}
+.kpi-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.4rem}
+.kpi-val{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.5px;line-height:1}
+.kpi-sub{font-size:11px;color:var(--ink2);margin-top:.3rem}
+.tabs-wrap{padding:0 2.5rem;border-bottom:1px solid var(--border);background:var(--surface)}
+.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:none;background:none;color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s}
+.tab:hover{color:var(--ink2)}
+.tab.on{color:var(--navy);border-bottom-color:var(--teal);background:rgba(29,158,117,.04)}
+.tbl-wrap{padding:1.25rem 2.5rem 1.5rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;min-width:860px}
+thead tr{background:var(--bg);border-bottom:1px solid var(--border2)}
+th{padding:10px 14px;text-align:left;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);white-space:nowrap;position:sticky;top:0;background:var(--bg);z-index:2}
+th:first-child{width:185px;min-width:185px;border-right:1px solid var(--border2)}
+th:not(:first-child){min-width:155px}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#F3F2EE}
+td{padding:11px 14px;vertical-align:top}
+td:first-child{border-right:1px solid var(--border)}
+.proc-cell{display:flex;gap:9px;align-items:flex-start}
+.proc-bar{width:3px;min-width:3px;border-radius:2px;margin-top:3px;align-self:stretch}
+.proc-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3}
+.proc-sub{font-size:10.5px;color:var(--ink3);margin-top:2px;line-height:1.35;font-weight:400}
+.val{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+.sub{font-size:11px;color:var(--ink2);margin-top:4px;line-height:1.5;font-weight:400}
+.chip{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.g{background:var(--teal-lt);color:var(--teal-dk)}
+.a{background:var(--amber-lt);color:var(--amber-dk)}
+.c{background:var(--coral-lt);color:var(--coral-dk)}
+.mbar{height:3px;border-radius:2px;background:var(--bg);margin-top:5px;overflow:hidden;width:100%;max-width:110px}
+.mbar-fill{height:100%;border-radius:2px}
+.stars{font-size:11px;letter-spacing:1.5px;margin-top:4px}
+.compare-box{margin-top:6px}
+.compare-row{display:flex;gap:6px;align-items:baseline;margin-bottom:3px}
+.compare-label{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;width:52px;flex-shrink:0;color:var(--ink3)}
+.compare-val{font-size:12px;font-weight:700}
+.c-red{color:var(--coral-dk)}
+.c-green{color:var(--teal-dk)}
+.notes-wrap{padding:0 2.5rem 2rem}
+.notes{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem}
+.notes-hdr{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.5rem}
+.notes-body{font-size:11.5px;color:var(--ink2);line-height:1.75}
+.legend-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--border)}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+.tab-note{padding:.6rem 2.5rem 0;font-size:10.5px;color:var(--ink3);line-height:1.6}
+@media print{.print-btn{display:none}.hdr,.tbl-wrap,.kpi-row,.tabs-wrap,.notes-wrap{padding-left:1.5rem;padding-right:1.5rem}}
+@media(max-width:700px){.kpi-row{grid-template-columns:1fr 1fr}.hdr,.tbl-wrap,.kpi-row,.tabs-wrap,.notes-wrap,.tab-note{padding-left:1rem;padding-right:1rem}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div class="hdr-badge">DOCUMENTO CONFIDENCIAL </div>
+      <h1>MATRIZ COMPARATIVA DE PROCEDIMIENTOS MEDICOS<br>ESTADOS UNIDOS &rarr; PUEBLA, MEXICO</h1>
+      <p>8 procedimientos &middot; 6 dimensiones de analisis &middot; 28 variables por procedimiento &middot; Junio 2026</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">IMPRIMIR / EXPORTAR PDF</button>
+  </div>
+  <div class="hdr-meta">
+    
+    <div class="hdr-meta-item" style="margin-left:auto;font-size:10.5px">Fuentes: CDC &middot; KFF &middot; ASMBS &middot; FertilityIQ &middot; ASPS &middot; ADA &middot; CMS 2025&ndash;2026</div>
+  </div>
+</div>
+<div class="kpi-row">
+  <div class="kpi" style="--kpi-color:#1D9E75"><div class="kpi-label">Estadounidenses afectados</div><div class="kpi-val">&gt;150M</div><div class="kpi-sub">necesitan al menos 1 de estos 8 procedimientos</div></div>
+  <div class="kpi" style="--kpi-color:#1D9E75"><div class="kpi-label">Ahorro promedio para el paciente</div><div class="kpi-val">78%</div><div class="kpi-sub">vs. costo total real en EEUU (pre + cirugia + post)</div></div>
+  <div class="kpi" style="--kpi-color:#B87A00"><div class="kpi-label">Mercado global de turismo medico</div><div class="kpi-val">$85B</div><div class="kpi-sub">proyectado a $239B para 2029 (CAGR 23%)</div></div>
+  <div class="kpi" style="--kpi-color:#0B1E3E"><div class="kpi-label">Reduccion promedio en tiempo total</div><div class="kpi-val">82%</div><div class="kpi-sub">menos tiempo de espera en Puebla vs. EEUU</div></div>
+</div>
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab on" onclick="go(0,this)">EPIDEMIOLOGIA</button>
+    <button class="tab" onclick="go(1,this)">ECONOMIA DEL PACIENTE</button>
+    <button class="tab" onclick="go(2,this)">BARRERAS EN EEUU</button>
+    <button class="tab" onclick="go(3,this)">LOGISTICA OPERACIONAL</button>
+    <button class="tab" onclick="go(4,this)">PERFIL DE MERCADO</button>
+    <button class="tab" onclick="go(5,this)">INFORMACION COMPLEMENTARIA</button>
+  </div>
+</div>
+<div class="tbl-wrap"><table><thead id="TH"></thead><tbody id="TB"></tbody></table></div>
+<div class="tab-note" id="TN"></div>
+<div class="notes-wrap" style="margin-top:1rem">
+  <div class="notes">
+    <div class="notes-hdr">Notas metodologicas</div>
+    <div class="notes-body">
+      <strong>Variables incorporadas:</strong> tasa de digitalizacion/telemedicina viable; indicador de segunda visita; estrellas de estandarizacion del protocolo (1-5); complejidad clinica 1-10; senales CRM con codigos ICD-10; procesos de diagnostico comparados; duracion total en ambos sistemas.<br><br>
+      <strong>Tiempos de espera:</strong> tiempo real desde primera cita hasta recibir tratamiento. Fuente: AMA Physician Survey 2024, KFF 2025, MGMA Wait Times Report 2025.<br><br>
+      <strong>Duracion en Puebla:</strong> incluye prechequeo remoto + estancia + seguimiento telemedicina. Hub de conexion: Houston, TX.
+    </div>
+    <div class="legend-row">
+      <div class="leg-item"><span class="chip g">VERDE</span>Favorable para el negocio</div>
+      <div class="leg-item"><span class="chip a">AMBAR</span>Moderado / considerar</div>
+      <div class="leg-item"><span class="chip c">CORAL</span>Requiere atencion / mayor complejidad</div>
+    </div>
+  </div>
+</div>
+<script>
+const D=[
+ {name:"OFTALMOLOGIA AVANZADA",sub:"LASIK · cataratas con lente premium · correccion refractiva",col:"#1D9E75",
+  t:[
+   [{v:"22%",bar:22,bc:"#1D9E75",chip:"g"},{v:"25-45 (correctiva) / 60-79 (cataratas)",s:"pico de demanda por segmento",chip:""},{v:"4.8M / año",s:"600K LASIK + 4.2M cataratas",chip:"g"},{v:"85%",bar:85,bc:"#1D9E75",s:"solo 15% de candidatos opera en EEUU",chip:"g"}],
+   [{v:"$13,850",s:"rango: $3,900 - $23,800",chip:""},{v:"$3,100",s:"rango: $1,200 - $5,000",chip:"g"},{v:"78%",bar:78,bc:"#1D9E75",s:"ahorro absoluto promedio: $10,750",chip:"g"}],
+   [{v:"LASIK: nunca cubierto",s:"Cataratas: solo lente monocular basico cubierto",chip:"c"},{v:"100%",bar:100,bc:"#1D9E75",s:"LASIK excluido; upgrade lente premium excluido",chip:"g"},{v:"Upgrade lente premium",s:"$1,500-$3,500 por ojo siempre de bolsillo",chip:""},{v:"2-8 semanas",s:"urgencia baja; espera manejable",chip:"g"}],
+   [{v:"3-5 dias",bar:25,bc:"#1D9E75",chip:"g"},{v:"2 / 10",bar:20,bc:"#1D9E75",s:"outpatient · anestesia topica o sedacion leve",chip:"g",stars:5},{v:"80%",bar:80,bc:"#1D9E75",s:"prechequeo + seguimiento 100% remoto",chip:"g"},{v:"NO REQUERIDA",s:"alta el mismo dia o a las 24h",chip:"g"}],
+   [{v:"69M personas en EEUU",s:"45M con miopia · 24M+ con cataratas · 52% mujeres · ingresos: todos los niveles · cualquier grupo etnico",chip:"g"},{v:"ICD-10: H52.1 / H52.2 / H26.9 / H28",s:"Perfil: usuario de lentes documentado · edad 25-80 · busquedas: LASIK cost / cataract surgery near me · seguro sin cobertura LASIK ni upgrade",chip:""},{v:"Precio",s:"ahorro promedio de $10,750 por caso",chip:""},{v:"Nueva York · Los Angeles · Chicago · Miami · Houston",s:"mayor volumen de procedimientos oftalmologicos del pais",chip:""}],
+   [{v:"Refraccion + topografia corneal + biometria",s:"LASIK: 2 visitas · Cataratas: 3-4 visitas · Evaluacion de retina y presion ocular · Proceso diagnostico: 1-3 semanas",chip:""},{v:"6-16 semanas hasta cirugia",bar:22,bc:"#1D9E75",s:"Primera cita: 2-6 sem · Diagnostico: 2-4 sem adicionales · Lista de espera qx: 2-6 sem mas",chip:"g",compare:{eeuu:"3-5 meses total",puebla:"1-2 semanas total"}},{v:"LASIK 100% excluido de todo seguro · Cataratas: Medicare cubre lente basico pero upgrade premium ($1,500-$3,500 por ojo) siempre OOP · Vision deteriorada no puede esperar meses",chip:""},{v:"",compare:{eeuu:"3-5 meses",puebla:"1-2 semanas"},chip:"g",s:"Prechequeo remoto 5-7 dias + estancia 3-5 dias en Puebla + seguimiento telemedicina · Reduccion del 75% en tiempo total"}]
+  ]},
+ {name:"RESTAURACION DENTAL",sub:"Implantes unitarios · All-on-4/6 · coronas · carillas de porcelana",col:"#2878C8",
+  t:[
+   [{v:"36%",bar:36,bc:"#1D9E75",chip:"g"},{v:"45-75 años",s:"mayor prevalencia post-50",chip:""},{v:"3.5M implantes/año",s:"solo 3% de quienes los necesitan los obtienen",chip:"g"},{v:"93%",bar:93,bc:"#1D9E75",s:"120M con diente(s) faltante(s) sin solucion",chip:"g"}],
+   [{v:"$61,525",s:"rango: $17,750 - $105,300",chip:""},{v:"$15,000",s:"rango: $8,000 - $22,000",chip:"g"},{v:"76%",bar:76,bc:"#1D9E75",s:"ahorro absoluto promedio: $46,525",chip:"g"}],
+   [{v:"Tope $1,000-$3,000/año",s:"implantes, All-on-4 y carillas: nunca cubiertos",chip:"c"},{v:"97%",bar:97,bc:"#1D9E75",s:"tope anual hace la cobertura irrelevante",chip:"g"},{v:"Tope anual irrisorio",s:"$1K-$3K/año vs. costo real de $30K-$105K",chip:""},{v:"4-16 semanas",s:"mayor demanda que oferta de implantologos",chip:"a"}],
+   [{v:"5-10 dias",bar:50,bc:"#B87A00",chip:"a"},{v:"3 / 10",bar:30,bc:"#1D9E75",s:"local + sedacion consciente · sin hospital",chip:"g",stars:5},{v:"70%",bar:70,bc:"#1D9E75",s:"Rx panoramica + fotos = prechequeo remoto",chip:"g"},{v:"POSIBLE (carga final)",s:"ajuste de protesis en algunos casos (8-12 sem)",chip:"a"}],
+   [{v:"120M personas en EEUU",s:"36M sin dientes naturales · 54% hombres · edad pico 45-75 · ingreso $35K-$90K/año · 2/3 sin seguro dental o con plan basico",chip:"g"},{v:"ICD-10: K08.101 / K08.409 / K05.30 / K02.62",s:"Perfil: sin visita dental 24+ meses · seguro con tope menor a $2,000/año · diagnostico periodontitis o extracciones multiples · busquedas: dental implants cost / All-on-4 near me",chip:""},{v:"Precio (brecha extrema)",s:"turismo dental a Mexico es el mercado mas maduro del sector",chip:""},{v:"Chicago · Los Angeles · Nueva York · Houston · Miami",s:"mayor concentracion de demanda insatisfecha por costo",chip:""}],
+   [{v:"Rx panoramica + CBCT 3D + evaluacion periodontal",s:"2-4 visitas para plan completo · Modelos digitales CAD/CAM · Evaluacion hueso disponible · Proceso diagnostico: 2-6 semanas",chip:""},{v:"10-24 semanas para inicio · 12-18 meses tratamiento",bar:75,bc:"#B87A00",s:"Primera cita implantologo: 4-12 sem · Plan: 2-6 sem · Lista de espera: 4-6 sem · Tratamiento completo dura 12-18 meses (oseointegración)",chip:"a",compare:{eeuu:"12-18 meses tratamiento completo",puebla:"5-10 dias (1a visita) + retorno opcional 3-6 meses"}},{v:"Seguro dental cubre $0 del implante · Tope anual se agota en limpieza y radiografias · Un implante unitario: $4,800 en EEUU · All-on-4 completo: $50,000-$70,000 · 0% cubierto por seguro",chip:""},{v:"",compare:{eeuu:"12-18 meses",puebla:"5-10 dias + visita opcional"},chip:"g",s:"Con tecnica de carga inmediata muchos casos resueltos en 1 sola visita · Prechequeo remoto con Rx panoramica y fotos previo al viaje"}]
+  ]},
+ {name:"MANEJO CRONICO INTENSIVO",sub:"Diabetes T2 · sindrome metabolico · hipertension · obesidad",col:"#6B5DD3",
+  t:[
+   [{v:"50%",bar:50,bc:"#1D9E75",chip:"g"},{v:"40-70 años",s:"mayor prevalencia en 50-65",chip:""},{v:"165M en manejo activo",s:"37.3M diabeticos · 96M prediabeticos · 45% con HTA",chip:"g"},{v:"60%+",bar:60,bc:"#1D9E75",s:"no logran metas de control glucemico o de presion",chip:"g"}],
+   [{v:"$35,000/año",s:"rango: $19,400 - $89,500 anuales",chip:""},{v:"$3,500 (programa 7 dias)",s:"+ $800-$1,200/año seguimiento telemedicina",chip:"g"},{v:"90%",bar:90,bc:"#1D9E75",s:"mayor ahorro porcentual de los 8 procedimientos",chip:"g"}],
+   [{v:"Cobertura parcial con brechas",s:"medicamentos GLP-1/Ozempic: muy restringidos o excluidos",chip:"a"},{v:"40%",bar:40,bc:"#B87A00",s:"Ozempic para diabetes denegado en 35-40% de solicitudes",chip:"a"},{v:"Medicamentos brand-name",s:"GLP-1 $800-$1,200/mes · no cubierto en muchos planes",chip:""},{v:"4-16 semanas",s:"espera critica: endocrinologo 4 meses sin control",chip:"c"}],
+   [{v:"5-7 dias",bar:35,bc:"#1D9E75",chip:"g"},{v:"1 / 10",bar:10,bc:"#1D9E75",s:"sin cirugia · cero riesgo · 100% protocolo",chip:"g",stars:5},{v:"95%",bar:95,bc:"#1D9E75",s:"seguimiento casi completamente remoto",chip:"g"},{v:"NO REQUERIDA",s:"seguimiento anual por telemedicina",chip:"g"}],
+   [{v:"133M personas en EEUU",s:"37.3M con diabetes · 96M prediabeticos · 45% adultos con HTA · mayor en hombres · todos los grupos etnicos · todos los niveles de ingreso",chip:"g"},{v:"ICD-10: E11.x / I10 / E66.01 / E78.5",s:"Medicamentos: metformina · insulina · lisinopril · semaglutida · atorvastatina · Labs: HbA1c mayor a 8.0 · sin endocrinologo asignado · frecuentes visitas emergencias · edad 40-70",chip:""},{v:"Costo + acceso inmediato",s:"esperar 4 meses al endocrinologo causa daño progresivo",chip:""},{v:"Houston · Los Angeles · Chicago · Dallas · San Antonio",s:"mayor prevalencia de diabetes tipo 2 por area metropolitana",chip:""}],
+   [{v:"HbA1c + glucosa + panel metabolico + funcion renal",s:"Diagnostico en PCP: 1-2 semanas · Referido a endocrinologo: 6-16 sem de espera · Panel lipidico + evaluacion cardiovascular · Promedio: 6-20 semanas hasta ver al especialista",chip:""},{v:"4-8 meses para optimizacion real del manejo",bar:50,bc:"#B83A1A",s:"Labs y PCP: inmediato · Endocrinologo: 6-16 sem · Ajuste medicamentos: 2-4 meses · Control efectivo: 4-8 meses totales",chip:"c",compare:{eeuu:"4-8 meses para control efectivo",puebla:"5-7 dias programa intensivo"}},{v:"Medicamentos GLP-1 no cubiertos o denegados · Ozempic/Wegovy $800-$1,200/mes sin cobertura · Sensores glucosa (CGM) $200-$400/mes no cubiertos · Copagos especialistas + labs con deducible alto",chip:""},{v:"",compare:{eeuu:"4-8 meses",puebla:"5-7 dias + telemedicina"},chip:"g",s:"Programa Puebla: endocrinologo + nutriologo + cardiologo coordinados en 1 semana · Desde el dia 8: seguimiento 95% remoto"}]
+  ]},
+ {name:"FERTILIDAD / IVF",sub:"Fertilizacion in vitro · inseminacion artificial · criopreservacion embrionaria",col:"#C2426E",
+  t:[
+   [{v:"12.5% de parejas",bar:12.5,bc:"#B87A00",chip:"a"},{v:"28-42 años",s:"pico de demanda: 32-38 años",chip:""},{v:"150K ciclos IVF/año",s:"solo 2-3% de elegibles accede realmente",chip:"a"},{v:"73%",bar:73,bc:"#1D9E75",s:"73% paga todo de bolsillo sin posibilidad real",chip:"g"}],
+   [{v:"$65,000",s:"rango: $52,000 - $119,000 proceso completo 2.5 ciclos",chip:""},{v:"$21,000",s:"rango: $12,000 - $30,000",chip:"g"},{v:"68%",bar:68,bc:"#B87A00",s:"ahorro absoluto: ~$44,000 por proceso completo",chip:"a"}],
+   [{v:"Mandato solo en 19/50 estados",s:"medicamentos de estimulacion casi nunca cubiertos",chip:"c"},{v:"72%",bar:72,bc:"#1D9E75",s:"31 estados sin mandato = exclusion total",chip:"g"},{v:"Estimulacion ovarica excluida",s:"$3,000-$8,000 por ciclo en medicamentos no cubiertos",chip:""},{v:"4-12 semanas",s:"critico para mujeres mayores de 35 años",chip:"a"}],
+   [{v:"12-15 dias por ciclo",bar:70,bc:"#B87A00",chip:"a"},{v:"4 / 10",bar:40,bc:"#B87A00",s:"recuperacion ovocitos: 20 min sedacion IV · ambulatorio",chip:"a",stars:4},{v:"70%",bar:70,bc:"#1D9E75",s:"estimulacion monitoreable remoto; viaje solo fases clave",chip:"g"},{v:"SI (por cada ciclo adicional)",s:"promedio 2.5 ciclos = 2-3 viajes posibles",chip:"a"}],
+   [{v:"7.4M mujeres en EEUU",s:"1 en 8 parejas · 90% mujeres 28-42 · ingreso familiar mayor a $65K/año · educacion superior · dobles ingresos · estado civil: casadas o en pareja estable",chip:"a"},{v:"ICD-10: N97.0-N97.9 / N46.x / E28.2 / N80.x / Z31.x",s:"Perfil: mujer 28-42 · sin hijos previos o buscando segundo · multiples visitas ginecologicas · sin cobertura IVF documentada · busquedas: IVF cost / fertility clinic near me / egg freezing",chip:""},{v:"Costo + cobertura nula",s:"ahorrar $44K por proceso es transformador para la familia",chip:""},{v:"Nueva York · Los Angeles · San Francisco · Chicago · Boston",s:"mayor concentracion de clinicas IVF y mayor ingreso per capita",chip:""}],
+   [{v:"Panel hormonal + eco transvaginal + HSG + analisis semen",s:"FSH · LH · AMH · estradiol · recuento folicular · histerosonografia · factor masculino · 3-5 visitas · Proceso diagnostico: 4-8 semanas",chip:""},{v:"10-24 semanas hasta primer ciclo · 6-12 meses para resultado",bar:65,bc:"#B87A00",s:"Primera cita: 4-12 sem · Diagnostico completo: 4-8 sem · Inicio de ciclo: 2-4 sem · Con multiples ciclos: 6-12 meses hasta embarazo",chip:"a",compare:{eeuu:"6-18 meses proceso completo",puebla:"4-8 meses (coordinacion remota + viajes por ciclo)"}},{v:"Sin mandato legal en 31 de 50 estados · Medicamentos estimulacion $3,000-$8,000/ciclo siempre excluidos · PGT-A genetico $4,000-$9,000 no cubierto · Criopreservacion $600-$1,200/año no cubierta · 73% paga absolutamente todo",chip:""},{v:"",compare:{eeuu:"6-18 meses",puebla:"4-8 meses"},chip:"g",s:"Coordinacion remota 3-4 semanas + 12-15 dias in situ por ciclo · Promedio 2.5 ciclos: proceso reducido a la mitad del tiempo vs. EEUU"}]
+  ]},
+ {name:"CIRUGIA BARIATRICA",sub:"Manga gastrica · bypass en Y de Roux · banda gastrica ajustable",col:"#C27A14",
+  t:[
+   [{v:"9.4%",bar:9.4,bc:"#B87A00",chip:"a"},{v:"30-55 años",s:"pico: 35-50 años · ambos generos",chip:""},{v:"250K/año en EEUU",s:"menos del 1% de los 31M elegibles opera",chip:"a"},{v:"99%+",bar:99,bc:"#1D9E75",s:"mercado masivamente insatisfecho",chip:"g"}],
+   [{v:"$40,000",s:"rango: $24,000 - $93,000 segun seguro y comorbilidades",chip:""},{v:"$7,500",s:"manga: $4,500-$8,500 · bypass: $8,000-$18,000",chip:"g"},{v:"81%",bar:81,bc:"#1D9E75",s:"ahorro absoluto promedio: ~$32,500",chip:"g"}],
+   [{v:"Condicional muy restrictiva",s:"IMC mayor a 40 o mayor a 35 con comorbilidades + 6 meses dieta documentada",chip:"a"},{v:"45%",bar:45,bc:"#B87A00",s:"muchos planes la excluyen completamente",chip:"a"},{v:"Criterios imposibles",s:"6 meses dieta + evaluacion psicologica + IMC inalcanzable en muchos planes",chip:""},{v:"6-18 meses",s:"espera mas larga de los 8 procedimientos",chip:"c"}],
+   [{v:"5-7 dias",bar:35,bc:"#1D9E75",chip:"g"},{v:"5 / 10",bar:50,bc:"#B87A00",s:"laparoscopico 95% · anestesia general · 1-2 noches hospital",chip:"a",stars:5},{v:"85%",bar:85,bc:"#1D9E75",s:"pre-op y seguimiento nutricional 85% remoto",chip:"g"},{v:"NO REQUERIDA",s:"control en EEUU con medico local o telemedicina",chip:"g"}],
+   [{v:"31M con obesidad severa en EEUU",s:"40.3% adultos obesos · IMC mayor a 35 · 73% mujeres en pacientes bariatricos · edad pico 35-50 · ingreso $30K-$75K/año · comorbilidades: DM2, HTA, apnea del sueno",chip:"g"},{v:"ICD-10: E66.01 / E66.09 / E11.65 / G47.33",s:"Medicamentos: semaglutida · tirzepatida · insulina · CPAP · IMC mayor a 35 documentado · historial dietas fallidas · busquedas: gastric sleeve cost / bariatric surgery Mexico / weight loss surgery",chip:""},{v:"Costo + espera + burocracia",s:"esperar 18 meses con obesidad severa causa daño progresivo",chip:""},{v:"Chicago · Houston · Los Angeles · Dallas · Atlanta",s:"mayor prevalencia de obesidad severa y demanda no cubierta",chip:""}],
+   [{v:"8-12 visitas pre-quirurgicas mandatorias",s:"Nutriologo 3+ visitas · psicologo 2-3 sesiones · estudio de sueno · endoscopia · EKG · evaluacion cardiologica · labs completos · 6 meses programa dieta documentada obligatorio",chip:"c"},{v:"9-18 meses desde consulta hasta cirugia",bar:100,bc:"#B83A1A",s:"Referido a cirujano: 4-12 sem · Programa pre-qx mandatorio: 6 meses · Aprobacion seguro: 4-8 sem · Lista de espera qx: 2-6 sem · El proceso mas largo de los 8",chip:"c",compare:{eeuu:"9-18 meses obligatorios",puebla:"2-4 semanas prechequeo + 5-7 dias"}},{v:"Proceso burocrático de 6 meses es insoportable con obesidad severa · 45% rechazados en primera solicitud · Criterios IMC imposibles en muchos planes · Deducible + coaseguro = $8,000-$20,000 adicionales incluso con aprobacion",chip:""},{v:"",compare:{eeuu:"9-18 meses",puebla:"3-5 semanas total"},chip:"g",s:"Sin programa de 6 meses obligatorio · Prechequeo remoto 2-4 semanas + 5-7 dias en Puebla + seguimiento telemedicina · Reduccion del 85% en tiempo total"}]
+  ]},
+ {name:"CIRUGIA COSMETICA",sub:"Mommy Makeover · rinoplastia · body contouring post-GLP-1 · facelift",col:"#A8315A",
+  t:[
+   [{v:"30%",bar:30,bc:"#1D9E75",chip:"g"},{v:"28-55 años",s:"mommy makeover 30-45 · facelift 45-60",chip:""},{v:"13M+ procedimientos/año",s:"40% son body contouring post-Ozempic en 2025-2026",chip:"g"},{v:"60%",bar:60,bc:"#1D9E75",s:"quieren el procedimiento pero no pueden pagarlo en EEUU",chip:"g"}],
+   [{v:"$35,000",s:"rango: $22,000 - $98,500 segun procedimiento",chip:""},{v:"$11,000",s:"rango: $5,000 - $18,000 segun alcance",chip:"g"},{v:"69%",bar:69,bc:"#B87A00",s:"ahorro absoluto promedio: ~$24,000 por caso",chip:"a"}],
+   [{v:"100% EXCLUIDA SIN EXCEPCION",s:"todas las aseguradoras · todos los planes · sin posibilidad de apelacion",chip:"c"},{v:"100%",bar:100,bc:"#1D9E75",s:"cero posibilidad de cobertura garantizado",chip:"g"},{v:"Exclusion total sin excepcion",s:"no hay apelacion posible · siempre autofinanciado",chip:""},{v:"3-6 meses",s:"cirujano de reputacion con lista de espera",chip:"c"}],
+   [{v:"7-14 dias",bar:50,bc:"#B87A00",chip:"a"},{v:"6 / 10",bar:60,bc:"#B87A00",s:"anestesia general · 0-1 noche hospital · BBL mayor riesgo",chip:"a",stars:4},{v:"75%",bar:75,bc:"#1D9E75",s:"fotos + video = prechequeo remoto viable",chip:"g"},{v:"RARAMENTE",s:"seguimiento post-op con medico local en EEUU",chip:"g"}],
+   [{v:"~70M adultos en EEUU",s:"92% mujeres · edad pico 30-55 · ingreso $50K-$120K/año · educacion superior · 40% son usuarios GLP-1 post-perdida de peso",chip:"g"},{v:"Sin ICD-10 principal (electivo puro)",s:"Senales: usuaria GLP-1 (Ozempic/Wegovy) · post-parto menor a 24 meses · perdida peso mayor a 30 lbs documentada · busquedas: mommy makeover / tummy tuck cost / plastic surgery abroad · sigue cuentas fitness y estetica",chip:""},{v:"Precio + disponibilidad",s:"body contouring post-Ozempic: demanda explosiva 2025-2026",chip:""},{v:"Los Angeles · Miami · Nueva York · Dallas · Chicago",s:"mayor concentracion de cirujanos plasticos certificados",chip:""}],
+   [{v:"2-4 consultas pre-quirurgicas",s:"Consulta inicial · fotografias medicas baseline · labs pre-op · evaluacion anestesia · planificacion digital 3D · Proceso: 4-8 semanas pre-cirugia",chip:""},{v:"4-10 meses hasta cirugia",bar:50,bc:"#B87A00",s:"Primera cita con cirujano reputado: 4-16 sem · Proceso pre-qx: 4-8 sem · Fecha de cirugia disponible: 4-12 sem adicionales",chip:"a",compare:{eeuu:"4-10 meses hasta cirugia",puebla:"1-3 semanas prechequeo + 7-14 dias"}},{v:"100% excluida de todo seguro sin excepcion posible · Body contouring post-Ozempic tampoco cubierto aunque sea indicado medicamente · El unico camino: ahorrar años o buscar alternativa asequible · Exclusion total sin apelacion",chip:""},{v:"",compare:{eeuu:"4-10 meses",puebla:"2-5 semanas total"},chip:"g",s:"Prechequeo remoto con fotos y video 1-3 semanas + 7-14 dias en Puebla (cirugia + recuperacion activa inicial) · Recuperacion completa continua en EEUU"}]
+  ]},
+ {name:"REEMPLAZO ARTICULAR",sub:"Reemplazo total de rodilla (TKR) · reemplazo total de cadera (THA)",col:"#5A7A1E",
+  t:[
+   [{v:"15%",bar:15,bc:"#1D9E75",chip:"g"},{v:"55-75 años",s:"segmento boomer en crecimiento acelerado",chip:""},{v:"1.2M/año (proyect. 3.5M para 2030)",s:"mayor tasa de crecimiento entre los 8 procedimientos",chip:"g"},{v:"40%",bar:40,bc:"#B87A00",s:"por costo, espera o negativa del seguro",chip:"a"}],
+   [{v:"$85,000",s:"rango: $50,000 - $196,000 · mayor ahorro absoluto",chip:""},{v:"$13,000",s:"rango: $8,000 - $18,000 con protesis premium",chip:"g"},{v:"85%",bar:85,bc:"#1D9E75",s:"ahorro absoluto promedio: ~$72,000 por procedimiento",chip:"g"}],
+   [{v:"Cubierto parcialmente",s:"deducible $5K-$15K + 20% coaseguro + rehab con sesiones limitadas",chip:"a"},{v:"25%",bar:25,bc:"#B87A00",s:"exigen fracaso documentado en fisioterapia e inyecciones previas",chip:"a"},{v:"Deducible + coaseguro + rehab",s:"hasta $20,000-$25,000 de bolsillo incluso con buen seguro",chip:""},{v:"3-9 meses",s:"lista de espera + proceso de autorizacion previa",chip:"c"}],
+   [{v:"7-10 dias",bar:50,bc:"#B87A00",chip:"a"},{v:"7 / 10",bar:70,bc:"#B83A1A",s:"cirugia mayor · anestesia general o espinal · implante de protesis",chip:"c",stars:3},{v:"65%",bar:65,bc:"#B87A00",s:"rehabilitacion presencial critica primeras 2 semanas",chip:"a"},{v:"NO REQUERIDA",s:"fisioterapia continua en EEUU con medico local",chip:"g"}],
+   [{v:"50M con osteoartritis en EEUU",s:"60% mujeres (rodilla) · edad pico 55-75 · ingreso $40K-$100K/año · muchos en Medicare · movilidad reducida documentada",chip:"a"},{v:"ICD-10: M17.11 / M17.31 / M16.10 / M16.30 / M25.561",s:"Medicamentos: celecoxib cronico · naproxeno · inyecciones corticosteroides articulares (CPT 20610) · radiografia con pinzamiento articular · fisioterapia previa sin resultado · edad 55-75 con dolor articular cronico",chip:""},{v:"Costo + espera inaceptable",s:"vivir con dolor articular 9 meses esperando cirugia",chip:""},{v:"Nueva York · Chicago · Los Angeles · Phoenix · Houston",s:"mayor poblacion 55 años y mas y mayor volumen de reemplazos articulares",chip:""}],
+   [{v:"8-15 visitas medicas y estudios mandatorios previos",s:"Radiografias de carga · MRI articular · 2-4 rondas de inyecciones documentadas · fisioterapia 3-6 meses documentada · evaluacion cardiovascular · labs pre-op · consulta pre-anestesia",chip:"c"},{v:"9-18 meses desde inicio de sintomas hasta cirugia",bar:100,bc:"#B83A1A",s:"Referido a ortopedista: 6-16 sem · Tratamientos conservadores mandatorios: 3-6 meses · Aprobacion seguro: 4-8 sem · Lista de espera qx: 4-12 sem mas",chip:"c",compare:{eeuu:"9-18 meses obligatorios",puebla:"3-5 semanas prechequeo + 7-10 dias"}},{v:"Incluso con buen seguro: $15,000-$25,000 de bolsillo · Deducible $5K-$15K + coaseguro 20% + fisioterapia post-op con sesiones limitadas · Implantes premium no cubiertos · 9-18 meses de dolor esperando aprobacion",chip:""},{v:"",compare:{eeuu:"9-18 meses",puebla:"4-6 semanas total"},chip:"g",s:"Prechequeo remoto 3-4 semanas + 7-10 dias en Puebla + fisioterapia en EEUU · Reduccion de 12+ meses en tiempo total de resolucion del dolor"}]
+  ]},
+ {name:"ONCOLOGIA SELECTIVA",sub:"Tiroides · endometrio · prostata temprana · vesicula · colon estadio I-II",col:"#5535B0",
+  t:[
+   [{v:"6%",bar:6,bc:"#B87A00",chip:"a"},{v:"45-70 años",s:"pico de diagnostico: 50-65 años",chip:""},{v:"~600K candidatos/año",s:"~1.9M nuevos diagnosticos oncologicos totales/año",chip:"a"},{v:"35%",bar:35,bc:"#B87A00",s:"inmigrantes sin docs + subasegurados + costo prohibitivo",chip:"a"}],
+   [{v:"$75,000",s:"rango: $21,800 - $142,000",chip:""},{v:"$14,000",s:"rango: $6,000 - $22,000 segun procedimiento",chip:"g"},{v:"81%",bar:81,bc:"#1D9E75",s:"ahorro absoluto promedio: ~$61,000 por caso",chip:"g"}],
+   [{v:"Cubierto en papel · OOP alto real",s:"deducibles + coaseguros + estudios geneticos = $15K-$30K minimo OOP",chip:"a"},{v:"20%",bar:20,bc:"#B87A00",s:"menor rechazo de los 8 pero costos OOP devastadores",chip:"a"},{v:"Deducible + copagos multiples",s:"estudios geneticos, PET scan, oncologo: cada uno con copago alto",chip:""},{v:"2-8 semanas",s:"urgente pero espera real que genera ansiedad extrema",chip:"a"}],
+   [{v:"10-14 dias",bar:70,bc:"#B87A00",chip:"a"},{v:"8 / 10",bar:80,bc:"#B83A1A",s:"mayor complejidad de los 8 · anestesia general · estancia hospital",chip:"c",stars:2},{v:"60%",bar:60,bc:"#B87A00",s:"diagnostico patologico y planning requieren presencia",chip:"a"},{v:"PROBABLE",s:"biopsia de control + imagen post-cx a los 3-6 meses",chip:"a"}],
+   [{v:"1.9M nuevos casos oncologicos/año",s:"65% mujeres: mama, tiroides, utero · 35% hombres: prostata, colon · edad pico 45-70 · todos los niveles de ingreso · 25% sin seguro adecuado",chip:"a"},{v:"ICD-10: C73 / C54.1 / C61 / K80.x / C18.x",s:"Perfil: diagnostico oncologico reciente 0-6 meses · sin seguro o deducible mayor a $10K · Medicaid · historial de deuda medica · busquedas: cancer surgery cost / affordable cancer treatment / oncologist near me",chip:""},{v:"Acceso + precio",s:"inmigrantes sin documentos: no tienen otra opcion real en EEUU",chip:""},{v:"Houston · Nueva York · Los Angeles · Chicago · Miami",s:"mayor concentracion de centros oncologicos y poblacion sin seguro",chip:""}],
+   [{v:"6-12 visitas especializadas y estudios complejos",s:"Imagenologia inicial · biopsia guiada · analisis patologico · PET scan o gammagrafia · panel genetico · estadificacion · consulta oncologo + cirujano · segunda opinion recomendada",chip:"c"},{v:"10-26 semanas desde diagnostico hasta cirugia",bar:60,bc:"#B87A00",s:"Referido a oncologo: 2-6 sem · Diagnostico completo: 4-8 sem · Consulta cirujano: 2-6 sem · Lista de espera qx: 2-6 sem · Cada semana cuenta con cancer",chip:"a",compare:{eeuu:"6-14 meses proceso completo",puebla:"2-4 semanas diagnostico remoto + 10-14 dias"}},{v:"Deducible anual $6,000-$15,000 antes de que el seguro pague · Estudios geneticos $300-$4,000 no cubiertos · PET scan con copago alto · 25% sin seguro alguno · Segunda opinion: $500-$2,000 adicionales",chip:""},{v:"",compare:{eeuu:"6-14 meses",puebla:"3-6 semanas total"},chip:"g",s:"Diagnostico complementario remoto 2-4 semanas + 10-14 dias en Puebla (cirugia + recuperacion inicial) + seguimiento telemedicina · Inicio de tratamiento en dias, no meses"}]
+  ]}
+];
+const TH=[
+ ["PROCEDIMIENTO","% POBLACION EEUU","RANGO DE EDAD","VOLUMEN ANUAL EEUU","% ELEGIBLES SIN ACCESO REAL"],
+ ["PROCEDIMIENTO","COSTO TOTAL EN EEUU (OOP)","COSTO EN PUEBLA","% AHORRO PARA EL PACIENTE"],
+ ["PROCEDIMIENTO","COBERTURA DEL SEGURO","% RECHAZO / EXCLUIDO","POR QUE PAGAN OOP CON SEGURO","TIEMPO ESPERA EEUU"],
+ ["PROCEDIMIENTO","DIAS EN PUEBLA","COMPLEJIDAD CLINICA","% PROCESO DIGITALIZABLE","SEGUNDA VISITA A PUEBLA"],
+ ["PROCEDIMIENTO","PERFIL DEMOGRAFICO EEUU (TOTAL)","SENALES CRM PARA SEGMENTAR","MOTIVACION PRINCIPAL","CIUDADES PRIORITARIAS EEUU"],
+ ["PROCEDIMIENTO","PROCESO DE DIAGNOSTICO","TIEMPO DE ESPERA TOTAL EN EEUU","RAZON PRINCIPAL PAGO OOP","DURACION TOTAL: EEUU VS. PUEBLA"]
+];
+const NT=[
+ "Fuentes: CDC National Health Interview Survey 2024 · ASMBS · American College of Prosthodontists · FertilityIQ 2026 · ASPS 2024 · ADA · Neilsberg U.S. Population Estimates 2025.",
+ "Costos calculados como punto medio de rangos documentados (pre + procedimiento + post-op año 1). Costos Puebla basados en cotizaciones de clinicas privadas acreditadas 2025-2026.",
+ "% de rechazo incluye procedimientos con exclusion total y rechazados en primera solicitud de autorizacion previa. Fuente: AMA Prior Authorization Survey 2024 · KFF 2025.",
+ "Dias en Puebla = estancia minima segura. Rehabilitacion y seguimiento continua en EEUU. Estrellas = estandarizacion del protocolo (5 estrellas = maxima facilidad de replicar y certificar).",
+ "Perfil demografico basado en CDC · U.S. Census Bureau 2024 · NIH · AHRQ. Senales CRM para plataformas HIPAA-compliant (Komodo Health · IQVIA · Veeva). Ciudades: mayor demanda insatisfecha documentada.",
+ "Proceso de diagnostico: pasos reales requeridos en EEUU. Tiempo de espera: desde primera cita hasta cirugia. Duracion Puebla incluye prechequeo remoto + estancia + telemedicina. Fuente: AMA · MGMA Wait Times 2025 · JAMA Network 2024."
+];
+function strs(n){return'<span style="color:#B87A00">'+"&#9733;".repeat(n)+'</span><span style="color:#DDDCD6">'+"&#9733;".repeat(5-n)+'</span>';}
+function renderCompare(c){return'<div class="compare-box"><div class="compare-row"><span class="compare-label">EEUU</span><span class="compare-val c-red">'+c.eeuu+'</span></div><div class="compare-row"><span class="compare-label">PUEBLA</span><span class="compare-val c-green">'+c.puebla+'</span></div></div>';}
+function go(i,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(i);}
+function render(i){
+ document.getElementById('TH').innerHTML='<tr>'+TH[i].map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+ let html='';
+ D.forEach(p=>{
+  const cc=p.t[i];
+  html+='<tr><td><div class="proc-cell"><div class="proc-bar" style="background:'+p.col+'"></div><div><div class="proc-name">'+p.name+'</div><div class="proc-sub">'+p.sub+'</div></div></div></td>';
+  cc.forEach(c=>{
+   html+='<td>';
+   if(c.compare&&!c.v){html+=renderCompare(c.compare);}
+   else if(c.chip){html+='<div class="val"><span class="chip '+c.chip+'">'+c.v+'</span></div>';}
+   else{html+='<div class="val">'+c.v+'</div>';}
+   if(c.bar!==undefined)html+='<div class="mbar"><div class="mbar-fill" style="width:'+Math.min(c.bar,100)+'%;background:'+c.bc+'"></div></div>';
+   if(c.compare&&c.v)html+=renderCompare(c.compare);
+   if(c.stars!==undefined)html+='<div class="stars">'+strs(c.stars)+'<span style="font-size:9.5px;color:var(--ink3);margin-left:5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase">ESTANDARIZACION</span></div>';
+   if(c.s)html+='<div class="sub">'+c.s+'</div>';
+   html+='</td>';
+  });
+  html+='</tr>';
+ });
+ document.getElementById('TB').innerHTML=html;
+ document.getElementById('TN').textContent=NT[i];
+}
+render(0);
+</script>
+</body>
+</html>
